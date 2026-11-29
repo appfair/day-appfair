@@ -79,15 +79,17 @@ phone and from the Settings window on a desktop, and captures it.
 ## License
 
 This app is free software under the [GNU General Public License, version 2 or later](LICENSE.txt).
-App-owned source files carry this notice.
+App-owned Rust source files carry this notice.
 
 ```
 // SPDX-License-Identifier: GPL-2.0-or-later
 ```
 
-Keep `LICENSE.txt` beside the app, and keep the notice on files you add. To publish under
+Keep `LICENSE.txt` beside the app, and keep the notice on Rust sources you add. To publish under
 different terms, replace the file and the notices before your first release. The App Fair
 publishes what the repository declares.
+
+Original artwork and other app-owned resources, including translations, icons, audio, and data, are licensed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) (`CC-BY-SA-4.0`). Third-party resources retain their own licenses and attribution.
 
 ## One-time repository setup
 

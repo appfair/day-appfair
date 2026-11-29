@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+
 # All app-owned UI text. Settings and About labels come from Day's catalog, and the App Fair
 # group's from the day-piece-appfair crate.
 app_title = {{title}}

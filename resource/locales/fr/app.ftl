@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+
 # Les textes de l'interface en français. Les libellés des Réglages et d'À propos viennent du
 # catalogue de Day, et ceux du groupe App Fair du crate day-piece-appfair.
 app_title = {{title}}
