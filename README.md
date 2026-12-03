@@ -70,9 +70,9 @@ phone and from the Settings window on a desktop, and captures it.
   `build/`, and `day open -t <target>` opens one in its IDE
   ([native projects](https://daybrite.dev/docs/how-to/native-projects)).
 - `store/` and `website/` hold the store listing and the website settings.
-- `.github/workflows/ci.yml` runs appfair-lint, then builds and tests every target through the
-  shared [Day workflow](https://daybrite.dev/docs/how-to/github-actions).
-  `.github/dependabot.yml` opens weekly pull requests for the crates and the CI actions.
+- `.github/workflows/ci.yml` runs appfair-lint and builds and tests every target through the
+  shared workflow. [Day’s GitHub Actions guide](https://daybrite.dev/docs/how-to/github-actions)
+- `.github/dependabot.yml` checks Cargo dependencies and GitHub Actions weekly.
 
 `day lint` checks routes, element ids, and locale coverage. Apple builds need Xcode 27 or newer.
 
@@ -131,16 +131,17 @@ walkthrough ran on. Name the screens each listing should show there before you t
 
 ## Release dependency policy
 
-Tagged App Fair releases use external Rust dependencies from crates.io and a checked-in
-`Cargo.lock`. First-party crates within this repository remain workspace/path dependencies.
-The tag workflow selects `day-deps: release`: it checks the lock with `cargo metadata --locked`,
-rejects Git/local source overrides, preserves every resolved version, and installs the published
-Day CLI matching the locked framework. It never updates or regenerates a release lock.
-Development/main and scheduled compatibility builds may resolve different versions.
+Before the first push, run `cargo generate-lockfile` in a clean scaffold with no local Cargo
+overrides, validate it with `cargo metadata --locked`, and include `Cargo.lock` in the first
+commit. External Rust dependencies come from crates.io. Keep pre-1.0 Day requirements at
+`"0.*"`. First-party crates can live in the app workspace.
 
-Prepare the release lock in a clean checkout without machine-local `.cargo` patches, run the
-app's tests against that crates.io graph, and include the validated lock in the release commit
-before tagging. Missing published dependencies must be released first; a Git fallback is not
-permitted. After local patched development, regenerate/validate the crates.io lock in isolation
-so the release does not inherit machine-local sources. App Fair submission rebuilds use the
-same pinned lock and CLI. Committing or pushing still requires the maintainer's permission.
+Pushes, pull requests, releases and App Fair submission rebuilds validate the checked-in lock
+and use the matching published Day CLI. Dependabot proposes separate lockfile-only updates
+for Day crates and other Cargo dependencies. Select **day-main** in a manual branch run to
+test Day main. To test compatible published crates on a timer, add an `on.schedule` event
+to the app’s workflow.
+
+Before tagging, stage the version or build-number change, run `git day-lock refresh`, review and
+stage `Cargo.lock`, and run `git day-lock check`. Commits and pushes require the maintainer’s
+explicit permission. [Shared release policy and hook setup](https://github.com/daybrite/actions/blob/v1/README.md#app-release-dependencies)

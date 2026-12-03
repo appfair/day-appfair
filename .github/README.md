@@ -36,8 +36,11 @@ The App Fair adds:
   on every push and builds every target the app declares. The lint's `appfair-module` rule
   checks for the dependency and the provider line, so a scaffolded app passes it from its first
   push.
-- A store listing in both languages, weekly Dependabot updates, and the App Fair's wording on the
-  Welcome page, in the File menu, and in the README.
+- Weekly Dependabot checks for Cargo and GitHub Actions. Cargo updates go into separate
+  lockfile-only pull requests for Day crates and other crates. The generated CI tests each
+  proposed lock and offers a manual **day-main** compatibility run. [Day’s GitHub Actions guide](https://daybrite.dev/docs/how-to/github-actions)
+- A store listing in both languages and the App Fair's wording on the Welcome page, in the
+  File menu, and in the README.
 
 `Cargo.toml.hbs` writes Day and its pieces out as crates.io requirements instead of using
 `{{day_dep}}`, because a tagged App Fair release builds from crates.io and the lint refuses a
@@ -79,7 +82,7 @@ and open the project. For manual customization, run
 | `AGENTS.md.hbs` | `AGENTS.md`. The `.hbs` keeps the file from applying to this repository |
 | `_gitignore` | `.gitignore` |
 | `_github/workflows/ci.yml` | `.github/workflows/ci.yml`. This repository's `.github/` stays here |
-| `_github/dependabot.yml` | `.github/dependabot.yml`: weekly Dependabot updates for the crates and the pinned actions |
+| `_github/dependabot.yml` | `.github/dependabot.yml` for weekly Cargo.lock and GitHub Actions updates |
 | `Day-appfair.toml` | the same, with `{{repo_no_hyphens}}` rendered into the App Fair id |
 | `_vscode/` | `.vscode/` |
 | `platform/<os>/` | only the host sources and configuration the chosen targets need |
@@ -87,7 +90,7 @@ and open the project. For manual customization, run
 
 Every UTF-8 file is rendered, contents and path, so `src/{{snake}}.rs` works. An unknown
 placeholder fails the scaffold rather than rendering empty, and so does a GitHub Actions
-expression written as `${{ … }}`: write it `$\{{ … }}`, as `_github/workflows/ci.yml` does.
+expression written as `${{ … }}`. Escape it as `$\{{ … }}` in scaffold inputs.
 Binary files copy verbatim.
 
 The placeholders used here are `{{title}}`, `{{name}}`, `{{repo}}`, `{{repo_no_hyphens}}`,

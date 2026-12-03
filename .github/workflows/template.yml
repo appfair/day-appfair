@@ -134,6 +134,11 @@ jobs:
           }
           # The app's workflow, not this repository's, and both languages in the catalog.
           check "the app's own workflow" test -f .github/workflows/ci.yml
+          check "weekly Cargo lockfile and GitHub Actions updates" ruby -ryaml -e '
+            updates = YAML.load_file(".github/dependabot.yml").fetch("updates").to_h { |u| [u.fetch("package-ecosystem"), u] }
+            exit(%w[cargo github-actions].all? { |name| updates.fetch(name).dig("schedule", "interval") == "weekly" } &&
+                 updates.fetch("cargo").fetch("versioning-strategy") == "lockfile-only")
+          '
           check "not this repository's workflow" test ! -e .github/workflows/template.yml
           check "not this repository's README" test ! -e .github/README.md
           check "the English catalog" test -s resource/locales/en/app.ftl

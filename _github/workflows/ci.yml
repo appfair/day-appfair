@@ -1,8 +1,7 @@
 # {{title}}'s CI: every target the app declares, and its walkthrough in every language it ships
 # (https://daybrite.dev/docs/how-to/github-actions). The shared Day workflow does the work.
 #
-# Runs on a push and a pull request. The App Fair queue rebuilds the app from its tag when it
-# publishes, so a timer would catch nothing.
+# Day-appfair.toml selects the shared workflow's checked-in lock for pushes, PRs and releases.
 name: "{{repo}}"
 
 on:
@@ -14,6 +13,11 @@ on:
   release:
     types: [released]
   workflow_dispatch:
+    inputs:
+      day-main:
+        description: Test compatibility with the Day main branch
+        type: boolean
+        default: false
 
 # The repository's own jobs run this checkout's code with a read-only token. The write grants
 # sit on the job that calls the shared workflow, whose release and Pages jobs alone use them;
@@ -46,8 +50,6 @@ jobs:
       # targets here instead:
       #   targets: macos-appkit, windows-winui, linux-gtk, ios-uikit, android-material, web-dom
       targets: all
-      # Release tags preserve the checked-in crates.io lock and use its released Day CLI.
-      day-deps: $\{{ startsWith(github.ref, 'refs/tags/') && 'release' || 'auto' }}
       # Every dayscript under dayscript/ (`scripts: auto`), on every target, in every locale the
       # app ships (resource/locales/) and both appearances: a string that breaks only in one
       # language, or a layout that breaks only in dark mode, breaks the build.
