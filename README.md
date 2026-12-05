@@ -72,7 +72,7 @@ phone and from the Settings window on a desktop, and captures it.
 - `store/` and `website/` hold the store listing and the website settings.
 - `.github/workflows/ci.yml` runs appfair-lint and builds and tests every target through the
   shared workflow. [Day’s GitHub Actions guide](https://daybrite.dev/docs/how-to/github-actions)
-- `.github/dependabot.yml` checks Cargo dependencies and GitHub Actions weekly.
+- `.github/dependabot.yml` checks Cargo dependencies daily and GitHub Actions weekly.
 
 `day lint` checks routes, element ids, and locale coverage. Apple builds need Xcode 27 or newer.
 
@@ -138,7 +138,7 @@ commit. External Rust dependencies come from crates.io. Keep pre-1.0 Day require
 
 Pushes, pull requests, releases and App Fair submission rebuilds validate the checked-in lock
 and use the matching published Day CLI. Dependabot proposes separate lockfile-only updates
-for Day crates and other Cargo dependencies. Select **day-main** in a manual branch run to
+in the `day-crates` and `dependencies` groups every day. Select **day-main** in a manual branch run to
 test Day main. To test compatible published crates on a timer, add an `on.schedule` event
 to the app’s workflow.
 

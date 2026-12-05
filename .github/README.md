@@ -36,8 +36,8 @@ The App Fair adds:
   on every push and builds every target the app declares. The lint's `appfair-module` rule
   checks for the dependency and the provider line, so a scaffolded app passes it from its first
   push.
-- Weekly Dependabot checks for Cargo and GitHub Actions. Cargo updates go into separate
-  lockfile-only pull requests for Day crates and other crates. The generated CI tests each
+- Dependabot checks Cargo daily and GitHub Actions weekly. Cargo updates go into separate
+  lockfile-only pull requests for `day-crates` and `dependencies`. The generated CI tests each
   proposed lock and offers a manual **day-main** compatibility run. [Day’s GitHub Actions guide](https://daybrite.dev/docs/how-to/github-actions)
 - A store listing in both languages and the App Fair's wording on the Welcome page, in the
   File menu, and in the README.
@@ -82,7 +82,7 @@ and open the project. For manual customization, run
 | `AGENTS.md.hbs` | `AGENTS.md`. The `.hbs` keeps the file from applying to this repository |
 | `_gitignore` | `.gitignore` |
 | `_github/workflows/ci.yml` | `.github/workflows/ci.yml`. This repository's `.github/` stays here |
-| `_github/dependabot.yml` | `.github/dependabot.yml` for weekly Cargo.lock and GitHub Actions updates |
+| `_github/dependabot.yml` | `.github/dependabot.yml` for daily Cargo.lock and weekly GitHub Actions updates |
 | `Day-appfair.toml` | the same, with `{{repo_no_hyphens}}` rendered into the App Fair id |
 | `_vscode/` | `.vscode/` |
 | `platform/<os>/` | only the host sources and configuration the chosen targets need |
